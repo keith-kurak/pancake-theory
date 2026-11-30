@@ -3,8 +3,10 @@
 Pancake Theory is an offline breakfast-recipe app. It has no account, no sign-in,
 no backend data and no permission prompts. All recipes are bundled with the app.
 User data (cooking history, recipe notes, the recipe in progress) is stored on the
-device and starts empty on a fresh install. Use the same steps and the same
-recipe on both revisions.
+device. It starts empty on a fresh install, and it is NOT cleared between the
+light and dark appearance passes: the second pass starts with the history entry
+that the first pass created. Use the same steps and the same recipe on both
+revisions.
 
 ## Reaching screens
 
@@ -31,11 +33,16 @@ recipe on both revisions.
 
 ## Prerequisites and test inputs
 
-The cooking flow creates the state that four screens need. Do it once, in this
-order, after you capture `/history` in its empty state ("No History Yet"):
+The cooking flow creates the state that four screens need. In each appearance
+pass, do it in this order:
 
+0. Capture `/history` first, before you start the cooking flow, in the state it
+   has. In the first pass it shows the empty state ("No History Yet"). In a later
+   pass it lists the entries from the earlier pass. Both states are correct and
+   expected. Never delete entries to reach the empty state.
 1. Open `/recipes/detail/crepes-basic`. Tap `make-it-now-button` (identifier).
    The recipe is now in progress and each ingredient row becomes a checkbox.
+   If a "Start New Recipe?" dialog appears, see "Avoid" below.
 2. Tap every ingredient row: identifiers `ingredient-0` through `ingredient-5`.
    Basic Crepes has six ingredients. When all are checked, the "I made it!"
    button (identifier `i-made-it-button`) replaces "Cancel Recipe".
@@ -46,12 +53,11 @@ order, after you capture `/history` in its empty state ("No History Yet"):
    "No active recipe found." and is not the representative state.
 4. Tap `rating-star-4` (identifier), then `feedback-done-button` (identifier).
    This completes the recipe and replaces the screen with `/history`, which now
-   lists one "Basic Crepes" entry. Capture `/history` again only if it was not
-   captured before; the empty state is the preferred representative state.
-5. Tap the "Basic Crepes" history entry. This opens `/history/detail/<id>`, which
-   shows the date, the 4-star rating, the prep and cook times, and a
-   "View Recipe" button. The id is a random value created on this device; read
-   it from the route, do not invent one.
+   lists at least one "Basic Crepes" entry. Do not capture `/history` again here.
+5. Tap the first (newest) "Basic Crepes" history entry. This opens
+   `/history/detail/<id>`, which shows the date, the 4-star rating, the prep and
+   cook times, and a "View Recipe" button. The id is a random value created on
+   this device; read it from the route, do not invent one.
 6. Tap the pencil icon at the right of the navigation bar. This opens
    `/history/edit/<same id>`, titled "Basic Crepes", with rating stars, Prep
    Time and Cook Time fields, and a Save button (identifier `save-button`).
