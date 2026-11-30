@@ -1,5 +1,6 @@
 import { ThemedText } from "@/components/themed-text";
 import { ThemedView } from "@/components/themed-view";
+import { UnitToggle } from "@/components/unit-toggle";
 import { PressableWithOpacity } from "@/components/ui/PressableWithOpacity";
 import { useThemeColor } from "@/hooks/use-theme-color";
 import { showConfirmDialog } from "@/utils/confirm-dialog";
@@ -110,6 +111,13 @@ export default function InfoScreen() {
             </ThemedText>
           ) : null}
         </PressableWithOpacity>
+      </ThemedView>
+
+      <ThemedView style={styles.section}>
+        <ThemedText type="subtitle" style={styles.sectionTitle}>
+          Settings
+        </ThemedText>
+        <UnitToggle label="Measurement units" />
       </ThemedView>
 
       {devVisible && (

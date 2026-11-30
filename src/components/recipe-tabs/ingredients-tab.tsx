@@ -2,8 +2,12 @@ import { IngredientItem } from "@/components/ingredient-item";
 import { RecipeTimer } from "@/components/recipe-timer";
 import { ScaleSlider } from "@/components/scale-slider";
 import { ThemedView } from "@/components/themed-view";
+import { UnitToggle } from "@/components/unit-toggle";
+import { settingsStore$ } from "@/store/settings-store";
 import { Recipe } from "@/types/breakfast";
 import { formatAmount, scaleIngredient } from "@/utils/recipe-scaler";
+import { formatMetricAmount, toUnitSystem } from "@/utils/unit-converter";
+import { useValue } from "@legendapp/state/react";
 import { ScrollView, StyleSheet } from "react-native";
 
 interface IngredientsTabProps {
@@ -33,6 +37,8 @@ export function IngredientsTab({
   onSwitchToPrep,
   backgroundColor,
 }: IngredientsTabProps) {
+  const unitSystem = useValue(settingsStore$.unitSystem) ?? "imperial";
+
   return (
     <ScrollView style={styles.content}>
       <ThemedView style={{ backgroundColor }}>
@@ -46,6 +52,7 @@ export function IngredientsTab({
         )}
 
         <ScaleSlider value={scaleFactor} onValueChange={onScaleChange} />
+        <UnitToggle />
 
         <ThemedView style={styles.ingredientsList}>
           {recipe.ingredients.map((ingredient, index) => {
@@ -54,7 +61,15 @@ export function IngredientsTab({
               scaleFactor,
               ingredient.category,
             );
-            const formattedAmount = formatAmount(scaledAmount);
+            const quantity = toUnitSystem(
+              scaledAmount,
+              ingredient.unit,
+              ingredient.name,
+              unitSystem,
+            );
+            const formattedAmount = quantity.isMetric
+              ? formatMetricAmount(quantity.amount)
+              : formatAmount(quantity.amount);
 
             return (
               <IngredientItem
@@ -62,7 +77,7 @@ export function IngredientsTab({
                 testID={`ingredient-${index}`}
                 name={ingredient.name}
                 amount={formattedAmount}
-                unit={ingredient.unit}
+                unit={quantity.unit}
                 checked={checkedIngredients.has(index)}
                 onToggle={() => onToggleIngredient(index)}
               />
