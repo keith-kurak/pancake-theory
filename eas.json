@@ -72,7 +72,8 @@
       "environment": "explore",
       "env": {
         "METRICS_ENV": "e2e",
-        "EXPO_PUBLIC_METRICS_ENV": "e2e"
+        "EXPO_PUBLIC_METRICS_ENV": "e2e",
+        "SENTRY_DISABLE_AUTO_UPLOAD": "true"
       },
       "ios": {
         "simulator": true
