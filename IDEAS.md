@@ -1,8 +1,8 @@
 # Future Ideas for Pancake Theory
 
 ## Settings & Preferences
-- [ ] Add metric units support
-- [ ] Add unit switcher in settings (metric/imperial)
+- [x] Add metric units support
+- [x] Add unit switcher in settings (metric/imperial)
 
 ## Tips & Education
 - [ ] Add "Tip of the Day" feature
